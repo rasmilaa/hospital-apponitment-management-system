@@ -1,4 +1,5 @@
 from storage import prepare_storage, load_data, save_data
+from patients import patients_menu
 
 
 def show_menu():
@@ -27,7 +28,9 @@ def handle_choice(choice, data):
     if choice == "8":
         return False
 
-    if choice in {"1", "2", "3", "4", "5", "6"}:
+    if choice == "1":
+        patients_menu(data)
+    elif choice in {"2", "3", "4", "5", "6"}:
         print("This option will be added in a later day.")
     elif choice == "7":
         if save_data(data):
