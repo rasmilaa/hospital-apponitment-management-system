@@ -1,4 +1,4 @@
-from storage import prepare_storage
+from storage import prepare_storage, load_data, save_data
 
 
 def show_menu():
@@ -9,21 +9,32 @@ def show_menu():
     print("4. Reschedule appointment")
     print("5. Cancel appointment")
     print("6. List appointments")
-    print("7. Exit")
+    print("7. Save and show record counts")
+    print("8. Exit")
 
 
 def get_menu_choice():
     return input("Choose an option: ").strip()
 
 
-def handle_choice(choice):
-    if choice == "7":
+def show_counts(data):
+    print("Patients:", len(data["patients"]))
+    print("Doctors:", len(data["doctors"]))
+    print("Appointments:", len(data["appointments"]))
+
+
+def handle_choice(choice, data):
+    if choice == "8":
         return False
 
     if choice in {"1", "2", "3", "4", "5", "6"}:
         print("This option will be added in a later day.")
+    elif choice == "7":
+        if save_data(data):
+            print("Data saved.")
+        show_counts(data)
     else:
-        print("Invalid choice. Please enter a number from 0 to 6.")
+        print("Invalid choice. Please enter a number from the menu.")
 
     return True
 
@@ -33,13 +44,14 @@ def main():
         print("Program cannot start because storage is not ready.")
         return
 
+    data = load_data()
     print("Program started. Data files are ready.")
+    show_counts(data)
 
     running = True
     while running:
-        show_menu()
         choice = get_menu_choice()
-        running = handle_choice(choice)
+        running = handle_choice(choice, data)
 
     print("Goodbye.")
 

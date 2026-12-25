@@ -67,3 +67,20 @@ def write_rows(path, fieldnames, rows):
     except OSError as error:
         print("Could not save data file:", error)
         return False
+
+
+def load_data():
+    return {
+        "patients": read_rows(PATIENT_FILE),
+        "doctors": read_rows(DOCTOR_FILE),
+        "appointments": read_rows(APPOINTMENT_FILE),
+    }
+
+
+def save_data(data):
+    ok_patients = write_rows(PATIENT_FILE, PATIENT_FIELDS, data["patients"])
+    ok_doctors = write_rows(DOCTOR_FILE, DOCTOR_FIELDS, data["doctors"])
+    ok_appointments = write_rows(
+        APPOINTMENT_FILE, APPOINTMENT_FIELDS, data["appointments"]
+    )
+    return ok_patients and ok_doctors and ok_appointments
