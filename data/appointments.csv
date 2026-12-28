@@ -1,1 +1,2 @@
 id,patient_id,doctor_id,date,time,reason,status
+1,1,2,2026-12-28,06:00,heart,booked

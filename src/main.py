@@ -1,6 +1,7 @@
 from storage import prepare_storage, load_data, save_data
 from patients import patients_menu
 from doctors import doctors_menu
+from appointments import book_appointment, list_appointments
 
 
 def show_menu():
@@ -33,8 +34,12 @@ def handle_choice(choice, data):
         patients_menu(data)
     elif choice == "2":
         doctors_menu(data)
-    elif choice in {"3", "4", "5", "6"}:
+    elif choice == "3":
+        book_appointment(data)
+    elif choice in {"4", "5"}:
         print("This option will be added in a later day.")
+    elif choice == "6":
+        list_appointments(data)
     elif choice == "7":
         if save_data(data):
             print("Data saved.")
